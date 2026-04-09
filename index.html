@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local LLM Chat Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="panel config-panel">
+      <div>
+        <p class="eyebrow">Local Chat Tool</p>
+        <h1>模型对话测试</h1>
+        <p class="panel-copy">本地运行，支持 OpenAI 兼容格式和 Anthropic 格式接口。</p>
+      </div>
+
+      <form id="config-form" class="config-form">
+        <label>
+          <span>Provider</span>
+          <select id="provider" name="provider">
+            <option value="openai">OpenAI-compatible</option>
+            <option value="openaiResponses">OpenAI Responses</option>
+            <option value="anthropic">Anthropic</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Base URL</span>
+          <input id="base-url" name="baseUrl" type="url" placeholder="https://api.openai.com">
+        </label>
+
+        <label>
+          <span>API Key</span>
+          <input id="api-key" name="apiKey" type="password" placeholder="不会保存到本地">
+        </label>
+
+        <label>
+          <span>Model</span>
+          <input id="model" name="model" type="text" placeholder="gpt-4o-mini / claude-3-5-sonnet-latest">
+        </label>
+
+        <div class="inline-grid">
+          <label>
+            <span>temperature</span>
+            <input id="temperature" name="temperature" type="number" min="0" max="2" step="0.1" placeholder="0.7">
+          </label>
+
+          <label>
+            <span>max_tokens</span>
+            <input id="max-tokens" name="maxTokens" type="number" min="1" step="1" placeholder="1024">
+          </label>
+        </div>
+
+        <label>
+          <span>System Prompt</span>
+          <textarea id="system-prompt" name="systemPrompt" rows="5" placeholder="可选，用于设置系统提示词"></textarea>
+        </label>
+
+        <div class="helper-box" id="provider-hint"></div>
+      </form>
+    </aside>
+
+    <main class="panel chat-panel">
+      <header class="chat-header">
+        <div>
+          <p class="eyebrow">Conversation</p>
+          <h2>聊天窗口</h2>
+        </div>
+      </header>
+
+      <section id="status-banner" class="status-banner hidden" aria-live="polite"></section>
+      <section id="messages" class="messages" aria-live="polite"></section>
+
+      <form id="chat-form" class="composer">
+        <textarea id="user-input" rows="4" placeholder="输入消息，按发送即可开始对话"></textarea>
+        <div class="composer-actions">
+          <span id="request-state" class="request-state">空闲</span>
+          <div class="action-buttons">
+            <button id="clear-chat" class="ghost-button" type="button">清空会话</button>
+            <button id="send-button" class="primary-button" type="submit">发送</button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <template id="message-template">
+    <article class="message">
+      <div class="message-meta"></div>
+      <div class="message-body"></div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
